@@ -1,12 +1,45 @@
+import { useState } from "react";
 import { Badge } from "./Badges.mdx";
 import { Button } from "../Button";
 import { Card, CardContent, CardHeader, CardHeading, CardTitle } from "./Cards";
 import { Divider } from "./Dividers";
+import { LivePlayground } from "./LivePlayground";
 
 export const DIVIDER_CODE = `import { Divider } from "./Dividers";
 
 <Divider />
 <Divider orientation="vertical" />`;
+
+export function DividerPlayground() {
+  const [orientation, setOrientation] = useState("horizontal");
+  return (
+    <LivePlayground
+      groups={[
+        {
+          label: "Orientation",
+          value: orientation,
+          options: [
+            { id: "horizontal", label: "Horizontal" },
+            { id: "vertical", label: "Vertical" },
+          ],
+          onChange: setOrientation,
+        },
+      ]}
+    >
+      {orientation === "vertical" ? (
+        <div className="dvd-row">
+          <span>Overview</span>
+          <Divider orientation="vertical" />
+          <span>Activity</span>
+          <Divider orientation="vertical" />
+          <span>Settings</span>
+        </div>
+      ) : (
+        <HorizontalDemo />
+      )}
+    </LivePlayground>
+  );
+}
 
 export function HorizontalDemo() {
   return (

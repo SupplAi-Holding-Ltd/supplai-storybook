@@ -10,10 +10,16 @@ import "./Commands.css";
  * CommandDialog uses Radix Dialog for the modal layer: overlay, focus trap, and Escape.
  */
 
-export type CommandProps = React.ComponentProps<typeof CommandPrimitive>;
+export type CommandVariant = "default" | "soft" | "strong" | "outline" | "soft-outline";
+export type CommandColor = "primary" | "neutral" | "success" | "warning" | "error" | "info";
+
+export type CommandProps = React.ComponentProps<typeof CommandPrimitive> & {
+  variant?: CommandVariant;
+  color?: CommandColor;
+};
 
 export const Command = React.forwardRef<HTMLDivElement, CommandProps>(function Command(
-  { className, vimBindings = false, label = "Command menu", ...props },
+  { className, vimBindings = false, label = "Command menu", variant, color, ...props },
   ref,
 ) {
   return (
@@ -22,6 +28,8 @@ export const Command = React.forwardRef<HTMLDivElement, CommandProps>(function C
       className={["cmd", className].filter(Boolean).join(" ")}
       vimBindings={vimBindings}
       label={label}
+      data-variant={variant}
+      data-color={color}
       {...props}
     />
   );

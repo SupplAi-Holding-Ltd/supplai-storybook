@@ -1,6 +1,9 @@
-import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { Meta } from "@storybook/addon-docs/blocks";
 import * as CardStories from "./Card.stories";
+import { CodePanel } from "./CodePanel";
 import {
+  CARD_CODE,
+  CardPlayground,
   AnatomyDemo,
   FeatureDemo,
   BillingDemo,
@@ -38,11 +41,11 @@ import {
   <div className="crd-section">
     <h2>Overview</h2>
     <p className="crd-lede">
-      White surface, 1px Grey border, 12px radius. No shadow. Width comes from the parent.
-      Use Example in Controls to switch compositions. Those are not Card props.
+      Switch variant, color, and options on the same card. Soft, outline, and strong use the same tones as the rest of the system.
     </p>
-    <Canvas of={CardStories.Playground} layout="centered" />
-    <Controls of={CardStories.Playground} />
+    <CodePanel code={CARD_CODE} filename="Card.tsx" language="tsx">
+      <CardPlayground />
+    </CodePanel>
   </div>
 
   <div className="crd-section">

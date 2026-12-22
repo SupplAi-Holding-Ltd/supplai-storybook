@@ -1,0 +1,212 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import * as ChartStories from "./ChartPlayground.stories";
+import {
+  ChartPlayground,
+  LineDemo,
+  AreaDemo,
+  BarDemo,
+  StackedBarDemo,
+  PieDemo,
+  DonutDemo,
+  ComposedDemo,
+  RadarDemo,
+  HorizontalBarDemo,
+  InteractiveDemo,
+  DarkThemeDemo,
+  PalettesDemo,
+  DashboardDemo,
+  SpecsDemo,
+} from "./ChartDemos";
+
+<Meta of={ChartStories} name="Docs" />
+
+<div className="cht-page">
+
+  <div className="cht-header">
+    <h1>Chart</h1>
+    <p>Line, area, bar, pie, donut, composed, and radar charts for operational data. Every chart
+      shares the same axes, gridlines, tooltip, legend, and palette, so a dashboard reads as one
+      system. Pass data and a list of series; the chart handles the rest.</p>
+  </div>
+
+  <div className="cht-section">
+    <h2>Live Playground</h2>
+    <p className="cht-lede">Switch chart type, theme, palette, and elements. The Code tab updates with the props you pick.</p>
+    <ChartPlayground />
+  </div>
+
+  <div className="cht-section">
+    <h2>Line Chart</h2>
+    <p className="cht-lede">Trends over continuous time. Use <code>reference</code> for a target and <code>yDomain</code> when
+      values never approach zero, such as service levels.</p>
+    <LineDemo />
+  </div>
+
+  <div className="cht-section">
+    <h2>Area Chart</h2>
+    <p className="cht-lede">Volume over time. <code>stacked</code> shows how each part adds to the total, here stock held across
+      distribution centres.</p>
+    <AreaDemo />
+  </div>
+
+  <div className="cht-section">
+    <h2>Bar Chart</h2>
+    <p className="cht-lede">Compare discrete categories. Grouped bars sit side by side for each period.</p>
+    <BarDemo />
+  </div>
+
+  <div className="cht-section">
+    <h2>Stacked Bar Chart</h2>
+    <p className="cht-lede">Composition per category. Status colours are pinned per series (<code>color</code>) so Delivered is
+      always green and Exception is always red, whatever the palette.</p>
+    <StackedBarDemo />
+  </div>
+
+  <div className="cht-section">
+    <h2>Horizontal Bar Chart</h2>
+    <p className="cht-lede">Set <code>horizontal</code> when category names are long or the list is ranked.</p>
+    <HorizontalBarDemo />
+  </div>
+
+  <div className="cht-section">
+    <h2>Pie Chart</h2>
+    <p className="cht-lede">Share of a whole, with four or five slices at most. The tooltip shows the value and its percentage.</p>
+    <PieDemo />
+  </div>
+
+  <div className="cht-section">
+    <h2>Donut Chart</h2>
+    <p className="cht-lede">A pie with <code>innerRadius</code>. The centre shows the total of the visible slices, or
+      a <code>centerValue</code> you pass.</p>
+    <DonutDemo />
+  </div>
+
+  <div className="cht-section">
+    <h2>Composed Chart</h2>
+    <p className="cht-lede">Mix bars, lines, and areas on one axis. Give a series <code>axis="right"</code> to plot a different unit,
+      here fill rate against order volume.</p>
+    <ComposedDemo />
+  </div>
+
+  <div className="cht-section">
+    <h2>Radar Chart</h2>
+    <p className="cht-lede">Compare a few entities across the same criteria on a fixed scale (<code>domain</code>, default 0–100).</p>
+    <RadarDemo />
+  </div>
+
+  <div className="cht-section">
+    <h2>Legend and hover</h2>
+    <p className="cht-lede">Legend items are buttons. Hover or focus one to dim the other series; click to hide it. The last visible
+      series cannot be hidden.</p>
+    <InteractiveDemo />
+  </div>
+
+  <div className="cht-section">
+    <h2>Dark theme</h2>
+    <p className="cht-lede"><code>theme="dark"</code> uses the dark surfaces from Colors. Gridlines, ticks, and tooltip switch with it.</p>
+    <DarkThemeDemo />
+  </div>
+
+  <div className="cht-section">
+    <h2>Palettes</h2>
+    <p className="cht-lede">Series take colours in order from the palette. A series <code>color</code> always wins.</p>
+    <PalettesDemo />
+  </div>
+
+  <div className="cht-section">
+    <h2>Responsive dashboard</h2>
+    <p className="cht-lede">Charts fill their container width; only height is fixed. Cards reflow from three columns to one as space runs out.</p>
+    <DashboardDemo />
+  </div>
+
+  <div className="cht-section">
+    <h2>Installation and usage</h2>
+    <pre style={{
+      margin: 0,
+      padding: "14px 16px",
+      borderRadius: 10,
+      border: "1px solid #E2E8F0",
+      background: "#0F172A",
+      color: "#E2E8F0",
+      fontSize: 12,
+      fontFamily: "JetBrains Mono, ui-monospace, monospace",
+      overflow: "auto",
+    }}>{`npm install recharts
+
+import { LineChart } from './Charts';
+
+const data = [
+  { month: 'Jan', onTime: 91.2 },
+  { month: 'Feb', onTime: 92.6 },
+];
+
+<LineChart
+  data={data}
+  xKey="month"
+  series={[{ key: 'onTime', label: 'On time' }]}
+  valueFormatter={(v) => \`\${v}%\`}
+  ariaLabel="On-time delivery by month"
+/>`}</pre>
+  </div>
+
+  <div className="cht-section">
+    <h2>Component API</h2>
+    <p className="cht-lede">Shared by <strong>LineChart</strong>, <strong>AreaChart</strong>, <strong>BarChart</strong>,
+      and <strong>ComposedChart</strong>. <strong>PieChart</strong> and <strong>RadarChart</strong> are listed below.</p>
+    <div className="cht-api-wrap">
+      <table className="cht-api">
+        <thead>
+          <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>data</code></td><td>Record&lt;string, string | number&gt;[]</td><td>—</td><td>One row per category</td></tr>
+          <tr><td><code>xKey</code></td><td>string</td><td>—</td><td>Category key on the x axis</td></tr>
+          <tr><td><code>series</code></td><td>ChartSeries[]</td><td>—</td><td><code>key</code>, <code>label</code>, optional <code>color</code>, <code>dashed</code>, <code>format</code>; composed adds <code>type</code> and <code>axis</code></td></tr>
+          <tr><td><code>height</code></td><td>number</td><td>280</td><td>Plot height in px; width fills the parent</td></tr>
+          <tr><td><code>theme</code></td><td>light | dark</td><td>light</td><td>Surface, ticks, grid, and tooltip colours</td></tr>
+          <tr><td><code>palette</code></td><td>categorical | brand | semantic</td><td>categorical</td><td>Series colours in order</td></tr>
+          <tr><td><code>showGrid</code> / <code>showLegend</code> / <code>showTooltip</code></td><td>boolean</td><td>true</td><td>Toggle chart elements</td></tr>
+          <tr><td><code>xLabel</code> / <code>yLabel</code></td><td>string</td><td>—</td><td>Axis titles</td></tr>
+          <tr><td><code>yDomain</code></td><td>AxisDomain</td><td>auto</td><td>Value axis range</td></tr>
+          <tr><td><code>reference</code></td><td>&#123; y, label? &#125;</td><td>—</td><td>Dashed target line</td></tr>
+          <tr><td><code>valueFormatter</code></td><td>(value) =&gt; string</td><td>en-NZ number</td><td>Ticks and tooltip values</td></tr>
+          <tr><td><code>ariaLabel</code></td><td>string</td><td>—</td><td>Accessible name for the figure</td></tr>
+          <tr><td><code>curve</code></td><td>monotone | linear | step</td><td>monotone</td><td>Line, Area, Composed</td></tr>
+          <tr><td><code>showDots</code></td><td>boolean</td><td>false</td><td>Line only — dot on each point</td></tr>
+          <tr><td><code>stacked</code></td><td>boolean</td><td>false</td><td>Area and Bar</td></tr>
+          <tr><td><code>horizontal</code></td><td>boolean</td><td>false</td><td>Bar only — categories on the y axis</td></tr>
+          <tr><td><code>yRightLabel</code> / <code>yRightDomain</code></td><td>string / AxisDomain</td><td>—</td><td>Composed only — right axis title and range</td></tr>
+          <tr><td><code>nameKey</code> / <code>valueKey</code></td><td>string</td><td>—</td><td>Pie — slice name and value</td></tr>
+          <tr><td><code>innerRadius</code></td><td>number | string</td><td>0</td><td>Pie — above 0 makes a donut</td></tr>
+          <tr><td><code>centerLabel</code> / <code>centerValue</code></td><td>string</td><td>total</td><td>Donut centre text</td></tr>
+          <tr><td><code>angleKey</code></td><td>string</td><td>—</td><td>Radar — spoke label key</td></tr>
+          <tr><td><code>domain</code></td><td>[number, number]</td><td>[0, 100]</td><td>Radar — shared scale</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div className="cht-section">
+    <h2>Usage guidelines</h2>
+    <p className="cht-lede">• Line for trends, bar for comparing categories, stacked bar or area for composition, pie or donut for a single share of whole.<br />
+      • Keep pies to five slices or fewer. Use a bar chart beyond that.<br />
+      • Pin semantic colours on status series (<code>color</code>) so meaning never depends on order.<br />
+      • Pair a chart with a headline number or Badge in the card header; the chart supports it, not the other way round.<br />
+      • Format values in their unit (<code>%</code>, <code>$</code>, <code>h</code>) with <code>valueFormatter</code> or a series <code>format</code>.<br />
+      • Related: Card for the surface, Badge for deltas, Table when exact values matter more than shape.</p>
+  </div>
+
+  <div className="cht-section">
+    <h2>Accessibility</h2>
+    <p className="cht-lede">Each chart is a <code>role="figure"</code>; pass <code>ariaLabel</code> to describe it. Legend items are real buttons
+      with <code>aria-pressed</code>, so series can be shown, hidden, and focused from the keyboard. Colour is never the only
+      cue: series are named in the legend and tooltip. Animations turn off under <code>prefers-reduced-motion</code>.
+      For key figures, also show the number in text or provide a Table.</p>
+  </div>
+
+  <div className="cht-section">
+    <h2>Specs</h2>
+    <SpecsDemo />
+  </div>
+
+</div>

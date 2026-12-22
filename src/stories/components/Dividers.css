@@ -29,9 +29,9 @@
 }
 
 .dvd-page .dvd-intro {
-  margin-bottom: 28px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #E2E8F0;
+  margin-bottom: 32px;
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .dvd-page .dvd-intro h1 {

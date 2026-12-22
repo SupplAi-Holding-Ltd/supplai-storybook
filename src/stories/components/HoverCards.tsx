@@ -1,129 +1,22 @@
 import React, { useState } from "react";
-import * as RadixHoverCard from "@radix-ui/react-hover-card";
-import "./HoverCards.css";
+import { Map } from "@meistericons/react";
+import { Avatar } from "./Avatars.mdx";
+import { Badge } from "./Badges.mdx";
+import { LivePlayground } from "./LivePlayground";
+import type { HoverCardAlign, HoverCardSide } from "./HoverCard";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "./HoverCard";
 
-/* ── Types ────────────────────────────────────────────────────────────── */
-
-export type HoverCardSide = "top" | "right" | "bottom" | "left";
-export type HoverCardAlign = "start" | "center" | "end";
-
-export type HoverCardProps = {
-  children: React.ReactNode;
-  open?: boolean;
-  defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  openDelay?: number;
-  closeDelay?: number;
-};
-
-export type HoverCardContentProps = React.ComponentPropsWithoutRef<
-  typeof RadixHoverCard.Content
-> & {
-  width?: number | string;
-  showArrow?: boolean;
-};
-
-/* ── Primitives ───────────────────────────────────────────────────────── */
-
-export function HoverCard({
-  children,
-  open,
-  defaultOpen,
-  onOpenChange,
-  openDelay = 200,
-  closeDelay = 200,
-}: HoverCardProps) {
-  return (
-    <RadixHoverCard.Root
-      open={open}
-      defaultOpen={defaultOpen}
-      onOpenChange={onOpenChange}
-      openDelay={openDelay}
-      closeDelay={closeDelay}
-    >
-      {children}
-    </RadixHoverCard.Root>
-  );
-}
-
-export function HoverCardTrigger({
-  children,
-  asChild = true,
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<typeof RadixHoverCard.Trigger> & {
-  asChild?: boolean;
-}) {
-  return (
-    <RadixHoverCard.Trigger asChild={asChild} className={className} {...props}>
-      {children}
-    </RadixHoverCard.Trigger>
-  );
-}
-
-export function HoverCardContent({
-  children,
-  className,
-  side = "bottom",
-  align = "center",
-  sideOffset = 8,
-  collisionPadding = 8,
-  width,
-  showArrow = true,
-  style,
-  ...props
-}: HoverCardContentProps) {
-  return (
-    <RadixHoverCard.Portal>
-      <RadixHoverCard.Content
-        side={side}
-        align={align}
-        sideOffset={sideOffset}
-        collisionPadding={collisionPadding}
-        className={`hc-content ${className ?? ""}`}
-        style={{
-          ...(width !== undefined
-            ? ({ ["--hc-width" as string]: typeof width === "number" ? `${width}px` : width } as React.CSSProperties)
-            : null),
-          ...style,
-        }}
-        {...props}
-      >
-        {children}
-        {showArrow ? <RadixHoverCard.Arrow className="hc-arrow" width={12} height={6} /> : null}
-      </RadixHoverCard.Content>
-    </RadixHoverCard.Portal>
-  );
-}
+export {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+  type HoverCardAlign,
+  type HoverCardContentProps,
+  type HoverCardProps,
+  type HoverCardSide,
+} from "./HoverCard";
 
 /* ── Shared bits ──────────────────────────────────────────────────────── */
-
-function HcAvatar({
-  src,
-  initials = "?",
-  size = "md",
-  alt = "",
-}: {
-  src?: string;
-  initials?: string;
-  size?: "sm" | "md" | "lg";
-  alt?: string;
-}) {
-  return (
-    <span
-      className={`hc-avatar${size === "lg" ? " hc-avatar--lg" : size === "sm" ? " hc-avatar--sm" : ""}`}
-      role={src ? undefined : "img"}
-      aria-label={src ? undefined : alt || initials}
-    >
-      {src ? <img src={src} alt={alt} /> : initials}
-    </span>
-  );
-}
-
-const DEMO_AVATAR =
-  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=96&h=96&fit=crop&crop=faces";
-const DEMO_THUMB =
-  "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=640&h=360&fit=crop";
 
 export const HOVER_CARD_CODE = `// Hover Card · supplai Design System
 import { HoverCard, HoverCardTrigger, HoverCardContent } from './HoverCard';
@@ -160,141 +53,151 @@ function DemoShell({
 
 /* ── Demos ────────────────────────────────────────────────────────────── */
 
+export type HoverCardExample =
+  | "basic"
+  | "profile"
+  | "avatar"
+  | "link-preview"
+  | "rich-content"
+  | "with-action"
+  | "long-content";
+
+const HOVER_EXAMPLES: { id: HoverCardExample; label: string }[] = [
+  { id: "basic", label: "Basic" },
+  { id: "profile", label: "Profile Preview" },
+  { id: "avatar", label: "Avatar Trigger" },
+  { id: "link-preview", label: "Link Preview" },
+  { id: "rich-content", label: "Rich Content" },
+  { id: "with-action", label: "With Action" },
+  { id: "long-content", label: "Long Content" },
+];
+
+type ExampleOpts = {
+  side?: HoverCardSide;
+  align?: HoverCardAlign;
+  openDelay?: number;
+  closeDelay?: number;
+};
+
 export function HoverCardPlayground() {
+  const [example, setExample] = useState<HoverCardExample>("profile");
   const [side, setSide] = useState<HoverCardSide>("bottom");
   const [align, setAlign] = useState<HoverCardAlign>("center");
   const [openDelay, setOpenDelay] = useState(200);
-  const [closeDelay, setCloseDelay] = useState(200);
-  const [width, setWidth] = useState(280);
-  const [disabled, setDisabled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const opts = { side, align, openDelay, closeDelay: 200 };
 
   return (
-    <div className="hc-play">
-      <div className="hc-play-preview">
-        {disabled ? (
-          <span className="hc-link hc-link--disabled" aria-disabled="true">
-            Hover Me (disabled)
-          </span>
-        ) : (
-          <HoverCard
-            open={open}
-            onOpenChange={setOpen}
-            openDelay={openDelay}
-            closeDelay={closeDelay}
-          >
-            <HoverCardTrigger asChild>
-              <button type="button" className="hc-link">
-                Hover Me
-              </button>
-            </HoverCardTrigger>
-            <HoverCardContent side={side} align={align} width={width}>
-              <p className="hc-title">Playground card</p>
-              <p className="hc-desc">
-                {side} · {align} · open {openDelay}ms · close {closeDelay}ms · {width}px
-              </p>
-            </HoverCardContent>
-          </HoverCard>
-        )}
-      </div>
-      <div className="hc-play-controls">
-        <div className="hc-play-row">
-          <span className="hc-play-label">Side</span>
-          {(["top", "right", "bottom", "left"] as HoverCardSide[]).map((s) => (
-            <button
-              key={s}
-              type="button"
-              className={`hc-chip${side === s ? " hc-chip--on" : ""}`}
-              onClick={() => setSide(s)}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-        <div className="hc-play-row">
-          <span className="hc-play-label">Align</span>
-          {(["start", "center", "end"] as HoverCardAlign[]).map((a) => (
-            <button
-              key={a}
-              type="button"
-              className={`hc-chip${align === a ? " hc-chip--on" : ""}`}
-              onClick={() => setAlign(a)}
-            >
-              {a}
-            </button>
-          ))}
-        </div>
-        <div className="hc-play-row">
-          <span className="hc-play-label">Open delay</span>
-          {[0, 200, 700].map((d) => (
-            <button
-              key={d}
-              type="button"
-              className={`hc-chip${openDelay === d ? " hc-chip--on" : ""}`}
-              onClick={() => setOpenDelay(d)}
-            >
-              {d}ms
-            </button>
-          ))}
-        </div>
-        <div className="hc-play-row">
-          <span className="hc-play-label">Close delay</span>
-          {[0, 200, 500].map((d) => (
-            <button
-              key={d}
-              type="button"
-              className={`hc-chip${closeDelay === d ? " hc-chip--on" : ""}`}
-              onClick={() => setCloseDelay(d)}
-            >
-              {d}ms
-            </button>
-          ))}
-        </div>
-        <div className="hc-play-row">
-          <span className="hc-play-label">Width</span>
-          {[240, 280, 360].map((w) => (
-            <button
-              key={w}
-              type="button"
-              className={`hc-chip${width === w ? " hc-chip--on" : ""}`}
-              onClick={() => setWidth(w)}
-            >
-              {w}px
-            </button>
-          ))}
-        </div>
-        <div className="hc-play-row">
-          <span className="hc-play-label">Options</span>
-          <button
-            type="button"
-            className={`hc-chip${disabled ? " hc-chip--on" : ""}`}
-            onClick={() => {
-              setDisabled((v) => !v);
-              setOpen(false);
-            }}
-          >
-            Disabled
-          </button>
-          <span className="hc-state">open: {String(open)}</span>
-        </div>
-      </div>
-    </div>
+    <LivePlayground
+      groups={[
+        {
+          label: "Example",
+          value: example,
+          options: HOVER_EXAMPLES,
+          onChange: (id) => setExample(id as HoverCardExample),
+        },
+        {
+          label: "Side",
+          value: side,
+          options: [
+            { id: "top", label: "Top" },
+            { id: "right", label: "Right" },
+            { id: "bottom", label: "Bottom" },
+            { id: "left", label: "Left" },
+          ],
+          onChange: (id) => setSide(id as HoverCardSide),
+        },
+        {
+          label: "Align",
+          value: align,
+          options: [
+            { id: "start", label: "Start" },
+            { id: "center", label: "Center" },
+            { id: "end", label: "End" },
+          ],
+          onChange: (id) => setAlign(id as HoverCardAlign),
+        },
+        {
+          label: "Open delay",
+          value: String(openDelay),
+          options: [0, 200, 500, 700].map((delay) => ({ id: String(delay), label: `${delay} ms` })),
+          onChange: (id) => setOpenDelay(Number(id)),
+        },
+      ]}
+    >
+      <HoverCardExampleView example={example} {...opts} />
+    </LivePlayground>
   );
 }
 
-export function DefaultDemo() {
+export function HoverCardExampleView({
+  example,
+  ...opts
+}: ExampleOpts & { example: HoverCardExample }) {
+  if (example === "basic") return <BasicDemo {...opts} />;
+  if (example === "avatar") return <AvatarTriggerDemo {...opts} />;
+  if (example === "link-preview") return <LinkPreviewDemo {...opts} />;
+  if (example === "rich-content") return <RichContentDemo {...opts} />;
+  if (example === "with-action") return <WithActionDemo {...opts} />;
+  if (example === "long-content") return <LongContentDemo {...opts} />;
+  return <ProfileDemo {...opts} />;
+}
+
+function timing(opts?: ExampleOpts) {
+  return {
+    side: opts?.side ?? "bottom",
+    align: opts?.align ?? "center",
+    openDelay: opts?.openDelay ?? 200,
+    closeDelay: opts?.closeDelay ?? 200,
+  };
+}
+
+export function BasicDemo(opts?: ExampleOpts) {
+  const place = timing(opts);
   return (
-    <DemoShell note="Hover the link — card stays open while you move into it.">
-      <HoverCard>
+    <DemoShell note="Hover or focus the link. The card is extra context, not the only way to understand the trigger.">
+      <HoverCard openDelay={place.openDelay} closeDelay={place.closeDelay}>
         <HoverCardTrigger asChild>
-          <a href="#default" className="hc-link" onClick={(e) => e.preventDefault()}>
-            Hover Me
+          <a href="#basic" className="hc-link" onClick={(e) => e.preventDefault()}>
+            Hover me
           </a>
         </HoverCardTrigger>
-        <HoverCardContent>
-          <p className="hc-title">Hello! I am a hover card.</p>
-          <p className="hc-desc">
-            Richer than a tooltip — useful for short previews without a click.
+        <HoverCardContent side={place.side} align={place.align}>
+          <p className="hc-title">Additional context</p>
+          <p className="hc-desc">Additional contextual information.</p>
+        </HoverCardContent>
+      </HoverCard>
+    </DemoShell>
+  );
+}
+
+export function DefaultDemo(opts?: ExampleOpts) {
+  return <BasicDemo {...opts} />;
+}
+
+export function ProfileDemo(opts?: ExampleOpts) {
+  const place = timing(opts);
+  return (
+    <DemoShell tall>
+      <HoverCard openDelay={place.openDelay} closeDelay={place.closeDelay}>
+        <HoverCardTrigger asChild>
+          <a href="#maya" className="hc-link" onClick={(e) => e.preventDefault()}>
+            Maya Chen
+          </a>
+        </HoverCardTrigger>
+        <HoverCardContent side={place.side} align={place.align} width={300}>
+          <div className="hc-profile">
+            <Avatar size={48} fallback="MC" alt="Maya Chen" bg="#4169E1" />
+            <div className="hc-profile-body">
+              <p className="hc-profile-name">Maya Chen</p>
+              <p className="hc-profile-handle">Product Designer</p>
+            </div>
+          </div>
+          <p className="hc-profile-bio">
+            Designing tools that make complex workflows easier.
+          </p>
+          <p className="hc-place">
+            <Map size={14} />
+            Auckland, New Zealand
           </p>
         </HoverCardContent>
       </HoverCard>
@@ -302,55 +205,24 @@ export function DefaultDemo() {
   );
 }
 
-export function ProfileDemo() {
-  return (
-    <DemoShell tall>
-      <p style={{ margin: 0, fontSize: 14, color: "#374151" }}>
-        Message from{" "}
-        <HoverCard openDelay={150} closeDelay={250}>
-          <HoverCardTrigger asChild>
-            <a href="#alex" className="hc-link" onClick={(e) => e.preventDefault()}>
-              @alex.morgan
-            </a>
-          </HoverCardTrigger>
-          <HoverCardContent width={300}>
-            <div className="hc-profile">
-              <HcAvatar src={DEMO_AVATAR} alt="Alex Morgan" size="lg" />
-              <div className="hc-profile-body">
-                <p className="hc-profile-name">Alex Morgan</p>
-                <p className="hc-profile-handle">@alex.morgan · Product Design</p>
-                <p className="hc-profile-bio">
-                  Designs procurement flows for supplai. Based in Auckland. Coffee enthusiast.
-                </p>
-                <div className="hc-profile-stats">
-                  <span>Team Design</span>
-                  <span>Joined Mar 2023</span>
-                </div>
-              </div>
-            </div>
-          </HoverCardContent>
-        </HoverCard>
-      </p>
-    </DemoShell>
-  );
-}
-
-export function AvatarTriggerDemo() {
+export function AvatarTriggerDemo(opts?: ExampleOpts) {
+  const place = timing(opts);
   return (
     <DemoShell>
-      <HoverCard>
+      <HoverCard openDelay={place.openDelay} closeDelay={place.closeDelay}>
         <HoverCardTrigger asChild>
-          <button type="button" className="hc-avatar-trigger" aria-label="Alex Morgan profile">
-            <HcAvatar src={DEMO_AVATAR} alt="" size="md" />
+          <button type="button" className="hc-avatar-trigger" aria-label="Maya Chen">
+            <Avatar size={40} fallback="MC" alt="" bg="#4169E1" />
           </button>
         </HoverCardTrigger>
-        <HoverCardContent side="right" align="start" width={260}>
+        <HoverCardContent side={place.side} align={place.align} width={260}>
           <div className="hc-profile">
-            <HcAvatar src={DEMO_AVATAR} alt="" size="sm" />
+            <Avatar size={40} fallback="MC" alt="" bg="#4169E1" />
             <div className="hc-profile-body">
-              <p className="hc-profile-name">Alex Morgan</p>
-              <p className="hc-profile-handle">Online · Design</p>
-              <p className="hc-profile-bio">Hover the avatar to preview the profile.</p>
+              <p className="hc-profile-name">Maya Chen</p>
+              <p className="hc-profile-handle">@mayachen</p>
+              <p className="hc-profile-bio">Product Designer</p>
+              <p className="hc-meta">1.2k followers</p>
             </div>
           </div>
         </HoverCardContent>
@@ -359,67 +231,142 @@ export function AvatarTriggerDemo() {
   );
 }
 
-export function LinkPreviewDemo() {
+export function LinkPreviewDemo(opts?: ExampleOpts) {
+  const place = timing(opts);
   return (
     <DemoShell tall>
-      <p style={{ margin: 0, fontSize: 14, color: "#374151", maxWidth: 420, textAlign: "center" }}>
-        Read the{" "}
-        <HoverCard>
-          <HoverCardTrigger asChild>
-            <a
-              href="https://example.com/docs/supply-chain"
-              className="hc-link"
-              onClick={(e) => e.preventDefault()}
-            >
-              Supply chain guide
-            </a>
-          </HoverCardTrigger>
-          <HoverCardContent width={300}>
-            <img className="hc-thumb" src={DEMO_THUMB} alt="" />
-            <p className="hc-title">Supply chain guide</p>
-            <p className="hc-desc">
-              How teams track POs, shipments, and exceptions across suppliers.
-            </p>
-            <p className="hc-meta">Docs · 8 min read</p>
-          </HoverCardContent>
-        </HoverCard>{" "}
-        before onboarding a new vendor.
-      </p>
+      <HoverCard openDelay={place.openDelay} closeDelay={place.closeDelay}>
+        <HoverCardTrigger asChild>
+          <a href="https://design.company.com/guidelines" className="hc-link">
+            Design System Guidelines
+          </a>
+        </HoverCardTrigger>
+        <HoverCardContent side={place.side} align={place.align} width={300}>
+          <p className="hc-title">Design System Guidelines</p>
+          <p className="hc-desc">
+            Standards and principles for building consistent product interfaces.
+          </p>
+          <p className="hc-meta">design.company.com</p>
+        </HoverCardContent>
+      </HoverCard>
     </DemoShell>
   );
 }
 
-export function RichContentDemo() {
+export function RichContentDemo(opts?: ExampleOpts) {
+  const place = timing(opts);
   return (
     <DemoShell tall>
-      <HoverCard closeDelay={300}>
+      <HoverCard openDelay={place.openDelay} closeDelay={place.closeDelay}>
         <HoverCardTrigger asChild>
-          <a href="#shipment" className="hc-link" onClick={(e) => e.preventDefault()}>
-            Shipment #4821
+          <a href="#atlas" className="hc-link" onClick={(e) => e.preventDefault()}>
+            Project Atlas
           </a>
         </HoverCardTrigger>
-        <HoverCardContent width={320}>
-          <p className="hc-title">Shipment #4821</p>
-          <p className="hc-desc">In transit · Auckland → Wellington · ETA Fri 14:00</p>
-          <div className="hc-profile-stats">
-            <span>Carrier: NZ Couriers</span>
-            <span>12 line items</span>
+        <HoverCardContent side={place.side} align={place.align} width={300}>
+          <div className="hc-row">
+            <p className="hc-title">Project Atlas</p>
+            <Badge variant="soft" color="success" size={20}>Active</Badge>
           </div>
-          <div className="hc-actions">
-            <a
-              className="hc-btn hc-btn--primary"
-              href="#track"
-              onClick={(e) => e.preventDefault()}
-            >
-              Track
-            </a>
-            <a className="hc-btn" href="#details" onClick={(e) => e.preventDefault()}>
-              Details
-            </a>
+          <p className="hc-desc">Product redesign initiative</p>
+          <div className="hc-faces" aria-hidden="true">
+            <Avatar size={28} fallback="MC" alt="" bg="#4169E1" />
+            <Avatar size={28} fallback="NW" alt="" bg="#4CA1AC" />
+            <Avatar size={28} fallback="AL" alt="" bg="#519E8A" />
           </div>
+          <p className="hc-meta">8 team members</p>
+          <p className="hc-meta">Updated 12 minutes ago</p>
         </HoverCardContent>
       </HoverCard>
     </DemoShell>
+  );
+}
+
+export function WithActionDemo(opts?: ExampleOpts) {
+  const place = timing(opts);
+  return (
+    <DemoShell tall note="One link only. Use a Popover when the card needs several controls.">
+      <HoverCard openDelay={place.openDelay} closeDelay={Math.max(place.closeDelay, 300)}>
+        <HoverCardTrigger asChild>
+          <a href="#maya" className="hc-link" onClick={(e) => e.preventDefault()}>
+            Maya Chen
+          </a>
+        </HoverCardTrigger>
+        <HoverCardContent side={place.side} align={place.align} width={280}>
+          <div className="hc-profile">
+            <Avatar size={40} fallback="MC" alt="" bg="#4169E1" />
+            <div className="hc-profile-body">
+              <p className="hc-profile-name">Maya Chen</p>
+              <p className="hc-profile-handle">Product Designer</p>
+            </div>
+          </div>
+          <p className="hc-desc">maya@company.com</p>
+          <p className="hc-actions">
+            <a className="hc-link" href="#profile">
+              View profile →
+            </a>
+          </p>
+        </HoverCardContent>
+      </HoverCard>
+    </DemoShell>
+  );
+}
+
+export function LongContentDemo(opts?: ExampleOpts) {
+  const place = timing(opts);
+  return (
+    <DemoShell tall note="Width stays capped. Text wraps instead of stretching the panel.">
+      <HoverCard openDelay={place.openDelay} closeDelay={place.closeDelay}>
+        <HoverCardTrigger asChild>
+          <a href="#notes" className="hc-link" onClick={(e) => e.preventDefault()}>
+            Release notes
+          </a>
+        </HoverCardTrigger>
+        <HoverCardContent side={place.side} align={place.align} width={320}>
+          <p className="hc-title">What changed this week</p>
+          <p className="hc-desc">
+            Shipment exceptions now group by lane, customs holds show the document that is missing,
+            and the workspace search includes people, pages, and recent commands in one list. Long
+            names wrap inside the panel instead of widening it past the viewport.
+          </p>
+        </HoverCardContent>
+      </HoverCard>
+    </DemoShell>
+  );
+}
+
+export function PositioningDemo() {
+  return (
+    <DemoShell tall note="Triggers sit on the edges. The card flips or shifts when there is no room.">
+      <div className="hc-edges">
+        <span className="hc-edge hc-edge--top">
+          <EdgeCard side="top" label="Top edge" />
+        </span>
+        <span className="hc-edge hc-edge--right">
+          <EdgeCard side="right" label="Right edge" />
+        </span>
+        <span className="hc-edge hc-edge--bottom">
+          <EdgeCard side="bottom" label="Bottom edge" />
+        </span>
+        <span className="hc-edge hc-edge--left">
+          <EdgeCard side="left" label="Left edge" />
+        </span>
+      </div>
+    </DemoShell>
+  );
+}
+
+function EdgeCard({ side, label }: { side: HoverCardSide; label: string }) {
+  return (
+    <HoverCard openDelay={100} closeDelay={150}>
+      <HoverCardTrigger asChild>
+        <button type="button" className="hc-link">{label}</button>
+      </HoverCardTrigger>
+      <HoverCardContent side={side}>
+        <p className="hc-title">{label}</p>
+        <p className="hc-desc">Preferred side is {side}. Collision padding keeps it on screen.</p>
+      </HoverCardContent>
+    </HoverCard>
   );
 }
 

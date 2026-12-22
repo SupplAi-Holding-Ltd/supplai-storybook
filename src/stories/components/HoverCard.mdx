@@ -1,13 +1,17 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import * as HoverCardStories from "./HoverCardPlayground.stories";
 import { CodePanel } from "./CodePanel";
 import {
   HOVER_CARD_CODE,
   HoverCardPlayground,
-  DefaultDemo,
+  BasicDemo,
   ProfileDemo,
   AvatarTriggerDemo,
   LinkPreviewDemo,
   RichContentDemo,
+  WithActionDemo,
+  LongContentDemo,
+  PositioningDemo,
   ClickableLinksDemo,
   PlacementDemo,
   AlignmentDemo,
@@ -21,7 +25,7 @@ import {
   SpecsDemo,
 } from "./HoverCards";
 
-<Meta title="Components/Hover Card" />
+<Meta of={HoverCardStories} name="Docs" />
 
 <div className="hc-page">
 
@@ -37,7 +41,7 @@ import {
   <div className="hc-section">
     <h2>Live Playground</h2>
     <p className="hc-lede">
-      Adjust side, align, delays, width, and disabled. Open the Code tab for a composition sketch.
+      Pick an example, then side, align, and open delay. These chips change the preview. They are not Hover Card props named after the example.
     </p>
     <CodePanel code={HOVER_CARD_CODE} filename="HoverCard.tsx" language="tsx">
       <HoverCardPlayground />
@@ -45,14 +49,14 @@ import {
   </div>
 
   <div className="hc-section">
-    <h2>Default</h2>
-    <p className="hc-lede">Basic trigger + title + description with default delays.</p>
-    <DefaultDemo />
+    <h2>Basic</h2>
+    <p className="hc-lede">The primitive on its own. The trigger still reads clearly if the card never opens.</p>
+    <BasicDemo />
   </div>
 
   <div className="hc-section">
     <h2>Profile preview</h2>
-    <p className="hc-lede">Username trigger with avatar, bio, and metadata.</p>
+    <p className="hc-lede">A name in the sentence stays a link. The card adds role and location.</p>
     <ProfileDemo />
   </div>
 
@@ -64,14 +68,32 @@ import {
 
   <div className="hc-section">
     <h2>Link preview</h2>
-    <p className="hc-lede">Inline link with thumbnail and summary — navigation still belongs to the link.</p>
+    <p className="hc-lede">The link still goes to the page. The card only previews the title and domain.</p>
     <LinkPreviewDemo />
   </div>
 
   <div className="hc-section">
     <h2>Rich content</h2>
-    <p className="hc-lede">Shipment-style preview with metadata and secondary actions.</p>
+    <p className="hc-lede">Badge, avatars, and metadata composed inside the content. None of that is a Hover Card prop.</p>
     <RichContentDemo />
+  </div>
+
+  <div className="hc-section">
+    <h2>With action</h2>
+    <p className="hc-lede">One link inside the card. Several buttons or a form belong in a Popover.</p>
+    <WithActionDemo />
+  </div>
+
+  <div className="hc-section">
+    <h2>Long content</h2>
+    <p className="hc-lede">Wrapping and max width. The panel should not grow wider than the viewport.</p>
+    <LongContentDemo />
+  </div>
+
+  <div className="hc-section">
+    <h2>Positioning</h2>
+    <p className="hc-lede">Edge triggers. The card flips or shifts instead of leaving the screen.</p>
+    <PositioningDemo />
   </div>
 
   <div className="hc-section">
@@ -237,10 +259,10 @@ import {
   <div className="hc-section">
     <h2>Usage guidelines</h2>
     <p className="hc-lede">
-      • Use for non-essential previews — never the only path to critical information.<br />
-      • Prefer Tooltip for one-line hints; Popover for click-activated interactive UI.<br />
-      • Keep content scannable; avoid forms or long scrolling bodies.<br />
-      • On touch devices, ensure the same info is reachable via a page or Popover.
+      • Hover content is extra. The trigger must still make sense on its own, including on touch.<br />
+      • Tooltip is one short hint, such as “Copy link”. Hover Card is a profile, a link preview, or a project summary.<br />
+      • Popover is for a click: filters, settings, forms, and menus. A card in the page layout is permanent. A hover card is temporary.<br />
+      • One link inside the card is enough. Several controls belong in a Popover.
     </p>
   </div>
 

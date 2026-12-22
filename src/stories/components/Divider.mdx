@@ -1,6 +1,9 @@
-import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { Meta } from "@storybook/addon-docs/blocks";
 import * as DividerStories from "./DividerPlayground.stories";
+import { CodePanel } from "./CodePanel";
 import {
+  DIVIDER_CODE,
+  DividerPlayground,
   VerticalDemo,
   PlainTextDemo,
   BadgeDemo,
@@ -27,10 +30,11 @@ import {
     <h2>Overview</h2>
     <p className="dvd-lede">
       Horizontal by default. Full width of the parent. No built-in margin.
-      Switch Orientation in Controls.
+      Switch Orientation with the chips under the preview.
     </p>
-    <Canvas of={DividerStories.Playground} layout="centered" />
-    <Controls of={DividerStories.Playground} />
+    <CodePanel code={DIVIDER_CODE} filename="Divider.tsx" language="tsx">
+      <DividerPlayground />
+    </CodePanel>
   </div>
 
   <div className="dvd-section">

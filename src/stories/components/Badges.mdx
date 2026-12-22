@@ -66,9 +66,9 @@ export const BADGE_COLORS = {
 };
 
 export const SIZE_MAP = {
-  20: { h: 20, padX: 8, font: 9, gap: 4, icon: 11, avatar: 14, radius: 6 },
-  24: { h: 24, padX: 10, font: 10, gap: 5, icon: 13, avatar: 16, radius: 7 },
-  28: { h: 28, padX: 12, font: 11, gap: 6, icon: 14, avatar: 18, radius: 8 },
+  20: { h: 20, padX: 8, font: 13, gap: 4, icon: 11, avatar: 14, radius: 6 },
+  24: { h: 24, padX: 10, font: 13, gap: 5, icon: 13, avatar: 16, radius: 7 },
+  28: { h: 28, padX: 12, font: 13, gap: 6, icon: 14, avatar: 18, radius: 8 },
 };
 
 export const Badge = ({
@@ -689,6 +689,8 @@ export const EXTENDED = [
   .bdg-label {
     display: inline-flex;
     align-items: center;
+    font-size: 13px !important;
+    line-height: 1 !important;
   }
 
   .bdg-lead,

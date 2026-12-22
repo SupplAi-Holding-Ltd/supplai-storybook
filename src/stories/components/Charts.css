@@ -1,0 +1,350 @@
+/* ── Chart · supplai Design System ─────────────────────────────────────── */
+
+.cht {
+  --cht-surface: #FFFFFF;
+  --cht-text: #0F172A;
+  --cht-muted: #64748B;
+  --cht-border: #E2E8F0;
+  --cht-hover: #F1F5F9;
+  --cht-tooltip-bg: #FFFFFF;
+  --cht-tooltip-border: #E2E8F0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  background: var(--cht-surface);
+  font-family: Manrope, system-ui, sans-serif;
+  color: var(--cht-text);
+}
+
+.cht[data-theme="dark"] {
+  --cht-surface: #1C2136;
+  --cht-text: #F8FAFC;
+  --cht-muted: #94A3B8;
+  --cht-border: #334155;
+  --cht-hover: rgba(148, 163, 184, 0.12);
+  --cht-tooltip-bg: #0D0F13;
+  --cht-tooltip-border: #334155;
+
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.cht-plot {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Recharts focus outline on click is noisy; keyboard users get the legend buttons. */
+.cht .recharts-surface:focus,
+.cht .recharts-wrapper:focus,
+.cht .recharts-sector:focus {
+  outline: none;
+}
+
+/* ── Legend ── */
+
+.cht-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cht-legend li {
+  margin: 0;
+}
+
+.cht-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--cht-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.cht-legend-item:hover {
+  background: var(--cht-hover);
+  color: var(--cht-text);
+}
+
+.cht-legend-item:focus-visible {
+  outline: 2px solid #4169E1;
+  outline-offset: 1px;
+}
+
+.cht-legend-item[aria-pressed="false"] {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.cht-swatch {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+/* ── Tooltip ── */
+
+.cht-tooltip {
+  min-width: 160px;
+  padding: 10px 12px;
+  border: 1px solid var(--cht-tooltip-border);
+  border-radius: 8px;
+  background: var(--cht-tooltip-bg);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  font-family: Manrope, system-ui, sans-serif;
+}
+
+.cht-tooltip-label {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cht-text);
+}
+
+.cht-tooltip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cht-tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.cht-tooltip-name {
+  flex: 1;
+  color: var(--cht-muted);
+}
+
+.cht-tooltip-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--cht-text);
+}
+
+.cht-tooltip-share {
+  font-weight: 500;
+  color: var(--cht-muted);
+}
+
+/* ── Donut centre ── */
+
+.cht-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.cht-center-value {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cht-text);
+}
+
+.cht-center-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cht-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cht-legend-item {
+    transition: none;
+  }
+}
+
+/* ── Docs page ─────────────────────────────────────────────────────────── */
+
+.cht-page {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 0 64px;
+  font-family: Manrope, system-ui, sans-serif;
+}
+
+.cht-page .cht-header {
+  margin-bottom: 40px;
+}
+
+.cht-page .cht-header h1 {
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 32px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.2 !important;
+  color: #0F172A !important;
+}
+
+.cht-page .cht-header p {
+  margin: 0 !important;
+  max-width: 640px;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+  color: #64748B !important;
+}
+
+.cht-page .cht-section {
+  margin: 0 0 48px !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+.cht-page .cht-section h2 {
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #0F172A !important;
+}
+
+.cht-page .cht-lede {
+  margin: 0 0 16px !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: #64748B !important;
+}
+
+.cht-stage {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 28px 20px;
+  background: #F8FAFC;
+}
+
+.cht-stage > .crd {
+  width: 100%;
+  max-width: 640px;
+}
+
+.cht-section > .cht-stage {
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+}
+
+.cht-stage--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.cht-stage--grid > .crd {
+  max-width: none;
+}
+
+.cht-play {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.cht-swatches {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.cht-swatches span {
+  flex: 1;
+  height: 8px;
+  border-radius: 2px;
+}
+
+/* ── API table ── */
+
+.cht-api-wrap {
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+.cht-page table.cht-api {
+  width: 100%;
+  min-width: 640px;
+  margin: 0 !important;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.cht-page table.cht-api th,
+.cht-page table.cht-api td {
+  padding: 10px 14px !important;
+  border: none !important;
+  border-bottom: 1px solid #F1F5F9 !important;
+  background: #FFFFFF !important;
+  text-align: left;
+  vertical-align: top;
+  color: #334155;
+}
+
+.cht-page table.cht-api th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94A3B8;
+}
+
+.cht-page table.cht-api tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* ── Specs ── */
+
+.cht-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .cht-specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cht-stage {
+    padding: 16px 12px;
+  }
+}

@@ -1,0 +1,90 @@
+.lp-wrap {
+  width: 100%;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.lp-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  padding: 32px 24px;
+  background: #F5F7FD;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.lp-preview > * {
+  width: min(560px, 100%);
+}
+
+.lp-preview > .crd-stage--grid,
+.lp-preview > .crd-stage--logistics,
+.lp-preview > .cmd-stage--wide {
+  width: min(720px, 100%);
+}
+
+.lp-controls {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #FFFFFF;
+}
+
+.lp-control-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lp-ctrl-label {
+  width: 88px;
+  flex-shrink: 0;
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9CA3AF;
+}
+
+.lp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lp-chip {
+  padding: 4px 12px;
+  border-radius: 99px;
+  border: 1px solid #E5E7EB;
+  background: #F9FAFB;
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+}
+
+.lp-chip:hover {
+  border-color: #9CA3AF;
+  background: #F3F4F6;
+}
+
+.lp-chip--on {
+  background: #4169E1;
+  border-color: #4169E1;
+  color: #FFFFFF;
+}
+
+.cmd-page .cpanel__preview:has(.lp-wrap),
+.dvd-page .cpanel__preview:has(.lp-wrap),
+.crd-page .cpanel__preview:has(.lp-wrap) {
+  display: block;
+  padding: 0;
+  background: #FFFFFF;
+}

@@ -29,6 +29,7 @@
     "react-day-picker": "^10.0.1",
     "react-dom": "^19.2.0",
     "react-international-phone": "^4.8.0",
+    "recharts": "^3.11.3",
     "vaul": "^1.1.2"
   },
   "devDependencies": {

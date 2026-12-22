@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
+import { LivePlayground } from "./LivePlayground";
 import {
   Add,
   ArrowLeft,
@@ -1012,6 +1013,81 @@ export function ThemeDemo() {
       <ThemeSample />
       <ThemeSample dark />
     </div>
+  );
+}
+
+const COMMAND_VARIANTS = ["default", "soft", "strong", "outline", "soft-outline"] as const;
+const COMMAND_COLORS = ["primary", "neutral", "success", "warning", "error", "info"] as const;
+
+export function CommandPlayground() {
+  const [variant, setVariant] = useState<(typeof COMMAND_VARIANTS)[number]>("default");
+  const [color, setColor] = useState<(typeof COMMAND_COLORS)[number]>("primary");
+  const [withIcons, setWithIcons] = useState(true);
+  const [withShortcuts, setWithShortcuts] = useState(true);
+  const [loop, setLoop] = useState(true);
+  const options = [
+    withIcons ? "icons" : "",
+    withShortcuts ? "shortcuts" : "",
+    loop ? "loop" : "",
+  ].filter(Boolean);
+
+  const toggle = (id: string) => {
+    if (id === "icons") setWithIcons((value) => !value);
+    if (id === "shortcuts") setWithShortcuts((value) => !value);
+    if (id === "loop") setLoop((value) => !value);
+  };
+
+  const items = [
+    { label: "Create project", icon: Add, keys: ["⌘ P", "Ctrl P"] as const },
+    { label: "Search workspace", icon: Search, keys: ["⌘ K", "Ctrl K"] as const },
+    { label: "Invite teammate", icon: Users, keys: ["⌘ I", "Ctrl I"] as const },
+    { label: "Preferences", icon: SettingsCog, keys: ["⌘ ,", "Ctrl ,"] as const },
+  ];
+
+  return (
+    <LivePlayground
+      groups={[
+        {
+          label: "Variant",
+          value: variant,
+          options: COMMAND_VARIANTS.map((id) => ({ id, label: id })),
+          onChange: (id) => setVariant(id as (typeof COMMAND_VARIANTS)[number]),
+        },
+        {
+          label: "Color",
+          value: color,
+          options: COMMAND_COLORS.map((id) => ({ id, label: id })),
+          onChange: (id) => setColor(id as (typeof COMMAND_COLORS)[number]),
+        },
+        {
+          label: "Options",
+          mode: "multi",
+          value: options,
+          options: [
+            { id: "icons", label: "Icons" },
+            { id: "shortcuts", label: "Shortcuts" },
+            { id: "loop", label: "Loop" },
+          ],
+          onChange: toggle,
+        },
+      ]}
+    >
+      <Command label="Command menu" variant={variant} color={color} loop={loop}>
+        <CommandInput placeholder="Search commands..." />
+        <CommandList>
+          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandGroup heading="Suggestions">
+            {items.map((item) => (
+              <CommandItem key={item.label} value={item.label}>
+                {withIcons ? <Ico icon={item.icon} /> : null}
+                <span className="cmd-item-label">{item.label}</span>
+                {withShortcuts ? <Keys mac={item.keys[0]} other={item.keys[1]} /> : null}
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    </LivePlayground>
   );
 }
 

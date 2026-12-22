@@ -1,8 +1,9 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { DayPicker } from 'react-day-picker';
-import type { DateRange } from 'react-day-picker';
+import type { DateRange, DropdownProps } from 'react-day-picker';
 import { format, addDays, subDays, subMonths, startOfDay } from 'date-fns';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './Selects';
 import 'react-day-picker/style.css';
 import './Calendars.css';
 
@@ -60,27 +61,33 @@ const calProps = {
   showOutsideDays: true as const,
 };
 
+const PLAYGROUND_VARIANTS = [
+  { id: 'single', label: 'Single' },
+  { id: 'range', label: 'Range' },
+  { id: 'double', label: 'Double month' },
+  { id: 'presets', label: 'Presets' },
+  { id: 'time', label: 'Time picker' },
+  { id: 'manual-time', label: 'Manual time' },
+  { id: 'dropdown', label: 'Month / Year' },
+  { id: 'footer', label: 'With footer' },
+  { id: 'availability', label: 'Availability' },
+] as const;
+
+type PlaygroundVariant = (typeof PLAYGROUND_VARIANTS)[number]['id'];
+
 export function CalendarPlayground() {
-  const [mode, setMode] = React.useState<'single' | 'range'>('single');
+  const [variant, setVariant] = React.useState<PlaygroundVariant>('single');
   const [selected, setSelected] = React.useState<Date | undefined>(new Date());
   const [range, setRange] = React.useState<DateRange | undefined>({
     from: new Date(),
     to: addDays(new Date(), 4),
   });
 
-  return (
-    <div className="cldp-wrap">
-      <div className="cldp-preview">
-        <CalendarShell>
-          {mode === 'single' ? (
-            <DayPicker
-              {...calProps}
-              mode="single"
-              selected={selected}
-              onSelect={setSelected}
-              footer={selected ? `Selected: ${format(selected, 'PPP')}` : 'Pick a day.'}
-            />
-          ) : (
+  const renderPreview = () => {
+    switch (variant) {
+      case 'range':
+        return (
+          <CalendarShell>
             <DayPicker
               {...calProps}
               mode="range"
@@ -92,21 +99,52 @@ export function CalendarPlayground() {
                   : 'Pick a range.'
               }
             />
-          )}
-        </CalendarShell>
-      </div>
+          </CalendarShell>
+        );
+      case 'double':
+        return <DoubleCalendar />;
+      case 'presets':
+        return <PresetsCalendar />;
+      case 'time':
+        return <TimePickerCalendar />;
+      case 'manual-time':
+        return <ManualTimeCalendar />;
+      case 'dropdown':
+        return <DropdownCalendar />;
+      case 'footer':
+        return <FooterCalendar />;
+      case 'availability':
+        return <AvailabilityCalendar />;
+      default:
+        return (
+          <CalendarShell>
+            <DayPicker
+              {...calProps}
+              mode="single"
+              selected={selected}
+              onSelect={setSelected}
+              footer={selected ? `Selected: ${format(selected, 'PPP')}` : 'Pick a day.'}
+            />
+          </CalendarShell>
+        );
+    }
+  };
+
+  return (
+    <div className="cldp-wrap">
+      <div className="cldp-preview">{renderPreview()}</div>
       <div className="cldp-controls">
         <div className="cldp-ctrl-group">
-          <span className="cldp-ctrl-label">Mode</span>
+          <span className="cldp-ctrl-label">Variant</span>
           <div className="cldp-chips">
-            {(['single', 'range'] as const).map((m) => (
+            {PLAYGROUND_VARIANTS.map((v) => (
               <button
-                key={m}
+                key={v.id}
                 type="button"
-                className={`cldp-chip ${mode === m ? 'cldp-chip--on' : ''}`}
-                onClick={() => setMode(m)}
+                className={`cldp-chip ${variant === v.id ? 'cldp-chip--on' : ''}`}
+                onClick={() => setVariant(v.id)}
               >
-                {m}
+                {v.label}
               </button>
             ))}
           </div>
@@ -264,6 +302,34 @@ export function FooterCalendar() {
   );
 }
 
+function CalendarDropdown({ options, value, onChange, disabled, 'aria-label': ariaLabel }: DropdownProps) {
+  const handleValueChange = (next: string) => {
+    onChange?.({
+      target: { value: next },
+      currentTarget: { value: next },
+    } as React.ChangeEvent<HTMLSelectElement>);
+  };
+  return (
+    <Select
+      size="sm"
+      value={value !== undefined ? String(value) : undefined}
+      onValueChange={handleValueChange}
+      disabled={disabled}
+    >
+      <SelectTrigger className="cld-select-trigger" aria-label={ariaLabel}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {options?.map((opt) => (
+          <SelectItem key={opt.value} value={String(opt.value)} disabled={opt.disabled}>
+            {opt.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
+
 export function DropdownCalendar() {
   const [selected, setSelected] = React.useState<Date | undefined>(new Date());
   return (
@@ -272,6 +338,7 @@ export function DropdownCalendar() {
         {...calProps}
         mode="single"
         captionLayout="dropdown"
+        components={{ Dropdown: CalendarDropdown }}
         selected={selected}
         onSelect={setSelected}
         startMonth={new Date(2020, 0)}

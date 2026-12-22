@@ -484,7 +484,9 @@ import { Meta } from "@storybook/addon-docs/blocks";
   /* ── Table ── */
   .tn-table {
     flex: 1;
-    overflow: hidden;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
     background: #FFFFFF;
   }
 

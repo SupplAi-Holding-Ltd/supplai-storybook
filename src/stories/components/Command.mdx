@@ -1,7 +1,9 @@
-import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { Meta } from "@storybook/addon-docs/blocks";
 import * as CommandStories from "./CommandPlayground.stories";
 import { CodePanel } from "./CodePanel";
 import {
+  COMMAND_CODE,
+  CommandPlayground,
   PALETTE_CODE,
   PaletteDemo,
   ContactsDemo,
@@ -44,10 +46,11 @@ import {
     <h2>Overview</h2>
     <p className="cmd-lede">
       Type to filter. Arrow keys move the highlight. Enter runs the highlighted command.
-      Use Example in Controls to open another composition. The palette examples include a visible search button.
+      Switch variant, color, icons, shortcuts, and loop on this menu.
     </p>
-    <Canvas of={CommandStories.Playground} layout="centered" />
-    <Controls of={CommandStories.Playground} />
+    <CodePanel code={COMMAND_CODE} filename="Command.tsx" language="tsx">
+      <CommandPlayground />
+    </CodePanel>
   </div>
 
   <div className="cmd-section">
